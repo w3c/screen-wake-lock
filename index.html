@@ -538,11 +538,11 @@
           wake lock was released by the <a>user agent</a>.
         </p>
         <aside class="note">
-          A {{WakeLockSentinel}} object's handle being released does not
-          necessarily mean the <a>platform wake lock</a> for a given <a>wake
-          lock type</a> was released. That depends on the <a>platform wake
-          lock</a>'s {{Document/[[ActiveLocks]]}} internal slot. See <a>release
-          a wake lock</a>.
+          Releasing a {{WakeLockSentinel}} does not necessarily release the
+          <a>platform wake lock</a>. The user agent asks the operating system
+          to release it only when the list for that <a>wake lock type</a> in
+          the {{Document}}'s {{Document/[[ActiveLocks]]}} internal slot becomes
+          empty. See <a>release a wake lock</a>.
         </aside>
         <aside class="note">
           [[[#onrelease-example]]] contains an example of how to use the
