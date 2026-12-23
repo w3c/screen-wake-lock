@@ -636,8 +636,12 @@
           <dfn>Auto-releasing wake locks</dfn>
         </h3>
         <p>
-          A user agent may <a>release a wake lock</a> at any time. For example,
-          when:
+          A user agent may release a wake lock at any time. When it does so for
+          a {{Document}} |document| and a {{WakeLockSentinel}} |lock|, it must
+          <a>queue a global task</a> on the <a>screen wake lock task source</a>
+          with |document|'s <a>relevant global object</a> to <a>release a wake
+          lock</a> with |document|, |lock|, and |lock|'s <a>wake lock type</a>.
+          For example, when:
         </p>
         <ul>
           <li>It detects abnormal operation: such as infinite loops and tasks
