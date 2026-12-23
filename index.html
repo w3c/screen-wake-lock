@@ -798,13 +798,14 @@
         tryKeepScreenAlive(10);
       </pre>
       <p>
-        This example allows the user to request a screen wake lock by clicking
-        on a checkbox, but updates the checkbox checked state in case the wake
-        lock state changes:
+        This example requests a screen wake lock and uses a disabled checkbox
+        to show whether the sentinel is still active. The `onrelease` handler
+        clears the checkbox when the sentinel is released:
       </p>
       <pre class="example js" id="onrelease-example">
         const checkbox = document.createElement("input");
         checkbox.setAttribute("type", "checkbox");
+        checkbox.disabled = true;
         document.body.appendChild(checkbox);
 
         const sentinel = await navigator.wakeLock.request("screen");
