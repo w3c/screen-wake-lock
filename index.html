@@ -825,7 +825,7 @@
           } catch (error) {
             console.error(error);
           } finally {
-            checkbox.checked = sentinel !== null &amp;&amp; !sentinel.released;
+            checkbox.checked = sentinel !== null &amp;& !sentinel.released;
             checkbox.disabled = false;
           }
         };
